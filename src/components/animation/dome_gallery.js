@@ -53,7 +53,7 @@ const getDataNumber = (el, name, fallback) => {
   return Number.isFinite(n) ? n : fallback;
 };
 
-function buildItems(pool, seg) {
+function buildItems(pool, seg, randomize = false) {
   const xCols = Array.from({ length: seg }, (_, i) => -37 + i * 2);
   const evenYs = [-4, -2, 0, 2, 4];
   const oddYs = [-3, -1, 1, 3, 5];
@@ -80,19 +80,39 @@ function buildItems(pool, seg) {
     return { src: image.src || "", alt: image.alt || "" };
   });
 
-  const usedImages = Array.from(
-    { length: totalSlots },
-    (_, i) => normalizedImages[i % normalizedImages.length]
-  );
+  let usedImages;
+  if (randomize) {
+    let seed = typeof randomize === "number" ? randomize : 1234567;
+    const rnd = () => {
+      seed = (seed * 1664525 + 1013904223) % 4294967296;
+      return seed / 4294967296;
+    };
 
-  for (let i = 1; i < usedImages.length; i++) {
-    if (usedImages[i].src === usedImages[i - 1].src) {
-      for (let j = i + 1; j < usedImages.length; j++) {
-        if (usedImages[j].src !== usedImages[i].src) {
-          const tmp = usedImages[i];
-          usedImages[i] = usedImages[j];
-          usedImages[j] = tmp;
-          break;
+    usedImages = [];
+    let lastIdx = -1;
+    for (let i = 0; i < totalSlots; i++) {
+      let idx;
+      do {
+        idx = Math.floor(rnd() * normalizedImages.length);
+      } while (normalizedImages.length > 1 && idx === lastIdx);
+      lastIdx = idx;
+      usedImages.push(normalizedImages[idx]);
+    }
+  } else {
+    usedImages = Array.from(
+      { length: totalSlots },
+      (_, i) => normalizedImages[i % normalizedImages.length]
+    );
+
+    for (let i = 1; i < usedImages.length; i++) {
+      if (usedImages[i].src === usedImages[i - 1].src) {
+        for (let j = i + 1; j < usedImages.length; j++) {
+          if (usedImages[j].src !== usedImages[i].src) {
+            const tmp = usedImages[i];
+            usedImages[i] = usedImages[j];
+            usedImages[j] = tmp;
+            break;
+          }
         }
       }
     }
@@ -130,6 +150,7 @@ export default function DomeGallery({
   imageBorderRadius = "30px",
   openedImageBorderRadius = "30px",
   grayscale = true,
+  randomize = false,
 }) {
   const rootRef = useRef(null);
   const mainRef = useRef(null);
@@ -166,7 +187,10 @@ export default function DomeGallery({
     document.body.classList.remove("dg-scroll-lock");
   }, []);
 
-  const items = useMemo(() => buildItems(images, segments), [images, segments]);
+  const items = useMemo(
+    () => buildItems(images, segments, randomize),
+    [images, segments, randomize]
+  );
 
   const applyTransform = (xDeg, yDeg) => {
     const el = sphereRef.current;

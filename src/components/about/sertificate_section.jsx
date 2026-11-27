@@ -135,6 +135,54 @@ export default function SertificateSection() {
                             <div className="absolute bottom-6 right-6 w-2 h-2 bg-purple-400/60 rounded-full opacity-0 group-hover:opacity-100 group-hover:animate-pulse transition-all duration-700 delay-300"></div>
                             </div>
                         </Slider>
+                        <Slider
+                            className="
+                            xl:h-[600px] md:h-[550px] sm:h-[400px] h-[300px] w-full
+                            rounded-xl overflow-hidden
+                            border border-purple-400/20 hover:border-purple-300/40
+                            transition-all duration-300 group
+                        "
+                            thumnailSrc="/sertifikat/dpr1.png"
+                        >
+                            <div className="relative h-full w-full">
+                            <Image
+                                src="/sertifikat/dpr1.png"
+                                width={1400}
+                                height={800}
+                                alt="ID Camp React Certificate"
+                                className="h-full object-cover w-full group-hover:scale-105 transition-transform duration-500"
+                            />
+                            <div className="
+                                absolute inset-0 bg-gradient-to-t from-purple-900/30 to-transparent
+                                opacity-0 group-hover:opacity-100 transition-opacity duration-300
+                            "></div>
+                            <div className="absolute bottom-6 right-6 w-2 h-2 bg-purple-400/60 rounded-full opacity-0 group-hover:opacity-100 group-hover:animate-pulse transition-all duration-700 delay-300"></div>
+                            </div>
+                        </Slider>
+                        <Slider
+                            className="
+                            xl:h-[600px] md:h-[550px] sm:h-[400px] h-[300px] w-full
+                            rounded-xl overflow-hidden
+                            border border-purple-400/20 hover:border-purple-300/40
+                            transition-all duration-300 group
+                        "
+                            thumnailSrc="/sertifikat/dpr2.png"
+                        >
+                            <div className="relative h-full w-full">
+                            <Image
+                                src="/sertifikat/dpr2.png"
+                                width={1400}
+                                height={800}
+                                alt="ID Camp React Certificate"
+                                className="h-full object-cover w-full group-hover:scale-105 transition-transform duration-500"
+                            />
+                            <div className="
+                                absolute inset-0 bg-gradient-to-t from-purple-900/30 to-transparent
+                                opacity-0 group-hover:opacity-100 transition-opacity duration-300
+                            "></div>
+                            <div className="absolute bottom-6 right-6 w-2 h-2 bg-purple-400/60 rounded-full opacity-0 group-hover:opacity-100 group-hover:animate-pulse transition-all duration-700 delay-300"></div>
+                            </div>
+                        </Slider>
                         </SliderContainer>
                         
                         <div className="mt-6">

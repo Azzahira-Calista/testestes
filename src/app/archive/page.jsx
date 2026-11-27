@@ -2,6 +2,7 @@
 
 import DomeGallery from "@/components/animation/dome_gallery";
 import BlurText from "@/components/animation/blur_text";
+import { galleryImages } from "@/app/data/archives";
 
 export default function ArchivePage() {
   return (
@@ -11,13 +12,15 @@ export default function ArchivePage() {
           <div className="w-64 h-64 bg-purple-600 rounded-full blur-3xl opacity-40"></div>
         </div> */}
         <BlurText
-          text="My ArtChive. (On Development)"
+          text="My Archive."
           className=" text-4xl md:text-6xl font-bold text-shadow-yellow-300"
         />
       </div>
 
       <div className="w-full h-screen">
         <DomeGallery
+          images={galleryImages}
+          randomize={true}
           grayscale={false}
           fitBasis="max"
           imageBorderRadius="20px"
@@ -25,6 +28,6 @@ export default function ArchivePage() {
         />
       </div>
     </main>
-    
+
   );
 }
